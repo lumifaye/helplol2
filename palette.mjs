@@ -1,7 +1,11 @@
+function normalizeSearch(value) {
+  return value.toLowerCase().replaceAll('’', '').replaceAll("'", '').replaceAll('-', ' ');
+}
+
 export function filterCommands(commands, query) {
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const words = normalizeSearch(query).trim().split(/\s+/).filter(Boolean);
   return commands.filter(command => {
-    const searchable = `${command.title} ${command.keywords}`.toLowerCase();
+    const searchable = normalizeSearch(`${command.title} ${command.keywords}`);
     return words.every(word => searchable.includes(word));
   });
 }

@@ -6,10 +6,9 @@ const results = document.querySelector('#palette-results');
 const noResults = document.querySelector('#no-results');
 const resultStatus = document.querySelector('#result-status');
 const commands = Array.from(document.querySelectorAll('[data-command]'), element => ({
-  id: element.id,
+  href: element.getAttribute('href'),
   title: element.dataset.command,
-  keywords: element.dataset.keywords || '',
-  element
+  keywords: element.dataset.keywords || ''
 }));
 let matches = [];
 let selected = -1;
@@ -77,9 +76,18 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => {
   if (destination) {
-    window.location.hash = destination.id;
-    destination.element.focus({ preventScroll: true });
-    destination.element.scrollIntoView({ block: 'start' });
+    const url = new URL(destination.href, window.location.href);
+    const current = new URL(window.location.href);
+    if (url.origin === current.origin && url.pathname === current.pathname && url.hash) {
+      window.location.hash = url.hash;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+      }
+    } else {
+      window.location.assign(url.href);
+    }
     destination = null;
   } else if (previousFocus?.isConnected) {
     previousFocus.focus();

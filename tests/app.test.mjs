@@ -20,6 +20,7 @@ class Element {
     return event;
   }
   setAttribute(name, value) { this.attributes[name] = value; }
+  getAttribute(name) { return this.attributes[name] ?? null; }
   removeAttribute(name) { delete this.attributes[name]; }
   append(...elements) { this.children.push(...elements); }
   replaceChildren(...elements) { this.children = elements; }
@@ -31,7 +32,7 @@ class Element {
 }
 
 let run = 0;
-async function setup() {
+async function setup(wifiHref = 'guides/wifi.html') {
   const dialog = new Element('command-palette');
   const input = new Element('palette-search');
   input.editable = true;
@@ -42,6 +43,8 @@ async function setup() {
   const trigger = new Element('trigger');
   const wifi = new Element('wifi', { command: 'wi-fi won’t connect', keywords: 'network internet' });
   const password = new Element('password', { command: 'forgot your password', keywords: 'account login' });
+  wifi.setAttribute('href', wifiHref);
+  password.setAttribute('href', 'guides/password.html');
   const selectors = { '#command-palette': dialog, '#palette-search': input, '#palette-results': results, '#no-results': noResults, '#result-status': status, '.close-palette': close };
   const doc = new Element();
   doc.querySelector = selector => selectors[selector];
@@ -50,15 +53,16 @@ async function setup() {
   doc.activeElement = trigger;
   globalThis.Element = Element;
   globalThis.document = doc;
-  globalThis.window = { location: { hash: '' } };
+  globalThis.window = { location: { href: 'https://example.com/helplol2/index.html', hash: '', assign(url) { this.href = url; } } };
+  doc.getElementById = id => ({ wifi, password }[id] ?? null);
   await import(`../app.mjs?test=${run++}`);
   return { doc, dialog, input, results, noResults, close, trigger, wifi, password };
 }
 
 const keyboard = (key, extra = {}) => ({ key, altKey: false, ctrlKey: false, metaKey: false, shiftKey: false, isComposing: false, repeat: false, ...extra });
 
-test('palette opens, filters, navigates, and focuses the selected guide', async () => {
-  const { doc, dialog, input, results, trigger, password } = await setup();
+test('palette opens, navigates, and opens the selected guide page', async () => {
+  const { doc, dialog, input, results, trigger } = await setup();
   trigger.emit('click');
   assert.equal(dialog.open, true);
   assert.equal(doc.activeElement, input);
@@ -68,8 +72,7 @@ test('palette opens, filters, navigates, and focuses the selected guide', async 
   assert.equal(input.attributes['aria-activedescendant'], 'palette-option-1');
   input.emit('keydown', keyboard('Enter'));
   assert.equal(dialog.open, false);
-  assert.equal(window.location.hash, 'password');
-  assert.equal(doc.activeElement, password);
+  assert.equal(window.location.href, 'https://example.com/helplol2/guides/password.html');
 });
 
 test('no results are safe to navigate and dismissal restores focus', async () => {
@@ -102,12 +105,22 @@ test('keyboard shortcut toggles the palette and slash does not steal typing', as
 });
 
 test('pointer selection opens a filtered guide', async () => {
-  const { doc, input, results, trigger, wifi } = await setup();
+  const { input, results, trigger } = await setup();
   trigger.emit('click');
   input.value = 'network';
   input.emit('input');
   assert.equal(results.children.length, 1);
   results.children[0].emit('click');
-  assert.equal(window.location.hash, 'wifi');
+  assert.equal(window.location.href, 'https://example.com/helplol2/guides/wifi.html');
+});
+
+
+test('a command pointing to a section on the current page focuses it', async () => {
+  const { doc, input, results, trigger, wifi } = await setup('index.html#wifi');
+  trigger.emit('click');
+  input.value = 'network';
+  input.emit('input');
+  results.children[0].emit('click');
+  assert.equal(window.location.hash, '#wifi');
   assert.equal(doc.activeElement, wifi);
 });
