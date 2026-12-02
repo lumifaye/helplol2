@@ -2,6 +2,8 @@
 
 a small, dependency-free website with practical starting points for everyday tech problems. the guides are general advice, not a replacement for a device maker or service provider.
 
+the [live site](https://lumifaye.github.io/helplol2/) is published by github pages from the root of the `main` branch.
+
 ## run locally
 
 serve the repository directory with any static web server, for example:
