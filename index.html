@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="straightforward fixes for everyday tech problems.">
+  <title>help lol | everyday tech help</title>
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>[data-open-palette]{display:none}</style></noscript>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#main" aria-label="help lol, home"><span class="mark" aria-hidden="true">✳</span> help lol<span class="wordmark-dot">.</span></a>
+      <nav class="header-nav" aria-label="main navigation">
+        <a href="#guides">the guides</a>
+        <a href="#about">about</a>
+      </nav>
+      <button class="palette-trigger" type="button" data-open-palette aria-haspopup="dialog" aria-controls="command-palette">
+        <span>find a fix</span><kbd>ctrl / ⌘ K</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> a little help for everyday tech</p>
+        <h1 id="hero-title">tech acting up?<br><em>let’s fix it.</em></h1>
+        <p class="hero-description">plain-language fixes for the little things that get in your way. no jargon, no panic, just a good place to start.</p>
+        <a class="primary-link" href="#guides">browse the guides <span aria-hidden="true">↘</span></a>
+      </div>
+      <aside class="start-note" aria-label="a good place to start">
+        <div class="note-top"><span>the short version</span><span aria-hidden="true">✳</span></div>
+        <p class="note-title">not sure where to start?</p>
+        <p>search for what’s going wrong, or pick a guide below. start with the simple steps and work your way down.</p>
+        <button type="button" class="note-search" data-open-palette aria-haspopup="dialog" aria-controls="command-palette"><span><span aria-hidden="true">⌕</span> search the guides</span><span aria-hidden="true">↗</span></button>
+        <p class="note-shortcut">tip: press <kbd>ctrl</kbd> + <kbd>k</kbd> or <kbd>⌘</kbd> + <kbd>k</kbd></p>
+      </aside>
+    </section>
+
+    <section class="guide-section wrap" id="guides" tabindex="-1" aria-labelledby="guides-title" data-command="browse all guides" data-keywords="home index topics">
+      <div class="section-heading">
+        <div><p class="eyebrow">the useful stuff</p><h2 id="guides-title">what’s going on?</h2></div>
+        <p>six common problems.<br>one step at a time.</p>
+      </div>
+      <div class="guide-index" aria-label="guide index">
+        <a href="#wifi"><span class="index-number">01</span><span><strong>wi-fi won’t connect</strong><small>get back online</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+        <a href="#slow-device"><span class="index-number">02</span><span><strong>your device is slow</strong><small>make some breathing room</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+        <a href="#password"><span class="index-number">03</span><span><strong>forgot your password</strong><small>get back into your account</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+        <a href="#storage"><span class="index-number">04</span><span><strong>storage is full</strong><small>find space safely</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+        <a href="#app"><span class="index-number">05</span><span><strong>an app isn’t working</strong><small>unstick a stubborn app</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+        <a href="#suspicious"><span class="index-number">06</span><span><strong>a message looks suspicious</strong><small>pause before you click</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="details-section wrap" aria-labelledby="details-title">
+      <div class="details-intro"><p class="eyebrow">keep this handy</p><h2 id="details-title">the fixes, in full.</h2><p>try the steps in order. if one works, you can stop there.</p></div>
+      <div class="guide-list">
+        <article class="guide" id="wifi" tabindex="-1" data-command="wi-fi won’t connect" data-keywords="wifi internet network router offline connection">
+          <div class="guide-heading"><span>01 / connection</span><h3>wi-fi won’t connect</h3></div>
+          <ol><li>check that wi-fi is on and airplane mode is off. try connecting to the network again.</li><li>see if another device can connect. if it can’t, restart your router: unplug it, wait 30 seconds, then plug it back in. allow a few minutes for it to reconnect.</li><li>if only one device has trouble, restart it. if the problem continues, check your internet provider’s outage page using a mobile connection, or contact the provider.</li></ol>
+        </article>
+        <article class="guide" id="slow-device" tabindex="-1" data-command="your device is slow" data-keywords="computer phone laptop freezing performance lag">
+          <div class="guide-heading"><span>02 / performance</span><h3>your device is slow</h3></div>
+          <ol><li>save your work, close apps and browser tabs you aren’t using, then restart your device.</li><li>check for system and app updates. leave the device plugged in while updates install.</li><li>check available storage. if it’s nearly full, use the storage guide below. if the slowdown persists, contact the device maker or a trusted repair service.</li></ol>
+        </article>
+        <article class="guide" id="password" tabindex="-1" data-command="forgot your password" data-keywords="login sign in account reset locked">
+          <div class="guide-heading"><span>03 / accounts</span><h3>forgot your password</h3></div>
+          <ol><li>open the service’s official app or type its website address yourself. choose the password reset option on the sign-in screen.</li><li>follow the recovery steps and use a new, unique password. a password manager can help you keep track of it.</li><li>if you can’t access your recovery email or phone, use the service’s official account recovery process. never share a verification code with someone who contacts you unexpectedly.</li></ol>
+        </article>
+        <article class="guide" id="storage" tabindex="-1" data-command="storage is full" data-keywords="space disk memory files photos backup">
+          <div class="guide-heading"><span>04 / storage</span><h3>storage is full</h3></div>
+          <ol><li>open your device’s storage settings to see what’s using space. remove apps you no longer need.</li><li>review downloads and large files. back up anything you want to keep before deleting it, and check that the backup opens.</li><li>empty the trash or recently deleted folder only after checking its contents. avoid deleting system files you don’t recognize.</li></ol>
+        </article>
+        <article class="guide" id="app" tabindex="-1" data-command="an app isn’t working" data-keywords="application crash frozen update software">
+          <div class="guide-heading"><span>05 / apps</span><h3>an app isn’t working</h3></div>
+          <ol><li>save any work you can, then close and reopen the app. restart your device if that doesn’t help.</li><li>check for an app update in the official app store or through the app’s own update settings.</li><li>check the app provider’s support page for known issues. before reinstalling, make sure your data is backed up and you can sign back in.</li></ol>
+        </article>
+        <article class="guide" id="suspicious" tabindex="-1" data-command="a message looks suspicious" data-keywords="scam phishing email text security fraud link">
+          <div class="guide-heading"><span>06 / safety</span><h3>a message looks suspicious</h3></div>
+          <ol><li>don’t click links, open attachments, send money, or share passwords or verification codes. urgency and threats are warning signs.</li><li>contact the organization through its official app, website, or a number you already trust, not the contact details in the message.</li><li>if you already shared a password, change it through the official site and contact the service. if you sent payment details, contact your bank promptly.</li></ol>
+        </article>
+      </div>
+    </section>
+    <section class="about wrap" id="about" tabindex="-1" aria-labelledby="about-title" data-command="about this site" data-keywords="help information purpose">
+      <div><p class="eyebrow">a note from us</p><h2 id="about-title">help, without the headache.</h2></div>
+      <p>these are starting points, not a substitute for support from your device maker or service provider. when in doubt, save your work and ask someone you trust.</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="wordmark" href="#main"><span class="mark" aria-hidden="true">✳</span> help lol<span class="wordmark-dot">.</span></a><p>small fixes for big sighs.</p><a href="#main">back to top ↑</a></footer>
+
+  <dialog id="command-palette" aria-labelledby="palette-title">
+    <div class="palette-header"><h2 id="palette-title">find a fix</h2><button type="button" class="close-palette" aria-label="close search">esc</button></div>
+    <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="palette-search" type="search" role="combobox" aria-label="search guides" aria-autocomplete="list" aria-expanded="true" aria-controls="palette-results" autocomplete="off" placeholder="what’s going on?"></div>
+    <p class="results-label">jump to</p>
+    <div id="palette-results" role="listbox" aria-label="matching guides"></div>
+    <p id="result-status" class="sr-only" aria-live="polite"></p>
+    <p id="no-results" class="no-results" role="status" hidden>no matches. try a different word.</p>
+    <div class="palette-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>esc</kbd> to close</span></div>
+  </dialog>
+</body>
+</html>
